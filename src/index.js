@@ -19,7 +19,7 @@ app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb+srv://narsijangid01:12345678nj@cluster0.x8tzdfv.mongodb.net/appointmentapp?retryWrites=true&w=majority&appName=Cluster0r')
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/appointment')
   .then(() => {
     console.log('Connected to MongoDB');
     app.listen(PORT, () => {

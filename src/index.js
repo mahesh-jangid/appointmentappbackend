@@ -13,13 +13,20 @@ const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   'http://localhost:5173', // Your local frontend
   'http://localhost:5174', // The origin from the error message
-  'https://appointmentfrontend-three.vercel.app/'
+  'https://appointmentfrontend-three.vercel.app',
+  'https://appointment12.netlify.app'
    
 ];
 
 // Middleware
-app.use(cors({
-  origin: allowedOrigins
+app.use(cors({  
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  }
 }));
 app.use(express.json());
 
